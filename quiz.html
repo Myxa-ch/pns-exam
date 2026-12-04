@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Самопроверка по всем разделам курса ПНС.">
+<title>Тест по ПНС · Анатомия</title>
+<style>
+:root{color-scheme:dark;--bg:#101422;--panel:#171d30;--canvas:#111728;--line:#2b3551;--text:#f5f4ff;--muted:#aab6d0;--mint:#a8f3d9;--violet:#a8acff;--warn:#ffd0ab;--ink:#17293a}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 54% 0%,#1b2340 0,transparent 62%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,a{font:inherit}
+button{cursor:pointer}
+a{color:var(--mint)}
+:focus-visible{outline:3px solid #f0e6a1;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1192px,calc(100% - 64px));margin:auto}
+.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.top .shell{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.theory-link{color:var(--mint);text-decoration:none;border:1px solid #557389;border-radius:7px;padding:5px 10px}
+.quiz-nav{display:flex;gap:8px;flex-wrap:wrap}
+.brand{display:flex;gap:11px;align-items:center;font-weight:600}
+.brand-mark{display:grid;place-items:center;background:#303863;border-radius:11px;color:#d9dcff;width:40px;height:40px;font-size:14px;letter-spacing:.04em}
+.status{color:var(--muted);font-size:.875rem;text-align:right}
+main{padding-block:36px 32px}
+.page-title{margin:0 0 25px;font-size:clamp(2rem,4vw,3.25rem);line-height:1.07;letter-spacing:-.05em;font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:22px;align-items:start}
+.lesson,.route{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.lesson{padding:25px;min-width:0}
+.lesson-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 15px;color:var(--muted);font-size:.875rem}
+.lesson-head strong{color:var(--violet);font-weight:650}
+.prompt{margin:8px 0 3px;font-size:clamp(1.45rem,3vw,2.1rem);font-weight:650;letter-spacing:-.033em;line-height:1.18}
+.instruction{margin:0 0 15px;color:var(--muted)}
+.surface{position:relative;overflow:hidden;border:1px solid #293653;border-radius:15px;background-color:var(--canvas);background-image:radial-gradient(#7b8eb532 1px,transparent 1px);background-size:19px 19px;min-height:260px}
+.drawing{position:relative;width:min(100%,620px);margin:auto;aspect-ratio:620/276;min-height:260px}
+.drawing svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+.anatomy{fill:#222d4b;stroke:#53648b;stroke-width:2}
+.anatomy-soft{fill:#2a325b;stroke:#6f7fb0;stroke-width:1.6}
+.wire{stroke:#a2aaff;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.wire.alt{stroke:#81b3cf}
+.marker{fill:#afbbff;stroke:#1c2540;stroke-width:3}
+.diagram .glow .wire,.diagram .wire.glow{stroke:var(--mint);stroke-width:7}
+.diagram .glow .marker,.diagram .marker.glow{fill:var(--mint)}
+.diagram .ghost{fill:#90a0d0;color:#90a0d0;font:600 15px system-ui}
+.hotspot{position:absolute;translate:-50% -50%;max-width:45%;display:flex;align-items:center;justify-content:center;gap:.3em;padding:6px 10px;min-height:44px;min-width:44px;border:1px solid #6474ac;border-radius:10px;background:#20294a;color:#f5f4ff;font-size:.875rem;line-height:1.15;text-align:center;box-shadow:0 3px 10px #080c1999}
+.hotspot:hover,.choice:hover{background:#303c65}
+.hotspot.is-correct,.choice.is-correct{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.hotspot.is-wrong,.choice.is-wrong{border-color:var(--warn);color:var(--warn)}
+.diagram-note{position:absolute;bottom:8px;left:12px;font-size:.75rem;color:var(--muted);pointer-events:none}
+.choices{display:grid;gap:9px;margin:16px 0 0}
+.choice{min-height:48px;padding:8px 13px;text-align:left;border:1px solid #53618e;border-radius:10px;background:#20294a;color:var(--text)}
+.response{margin-top:13px;border-left:3px solid var(--mint);padding:8px 12px;background:#202c3d;border-radius:0 8px 8px 0}
+.response[data-kind="wrong"]{border-color:var(--warn)}
+.response[data-kind="hint"]{border-color:var(--violet)}
+.response p{margin:2px 0 0}
+.response strong{color:var(--mint)}
+.response[data-kind="wrong"] strong{color:var(--warn)}
+.response[data-kind="hint"] strong{color:var(--violet)}
+.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:16px}
+.action{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:7px 13px;border:1px solid #526184;border-radius:10px;background:transparent;color:var(--text)}
+.action.primary{border-color:var(--mint);background:var(--mint);color:var(--ink);font-weight:700;padding-inline:18px}
+.action.primary:disabled{cursor:default;border-color:#3f4f65;background:#263145;color:#9daeca}
+.route{padding:18px}
+.route h2{font-size:1rem;margin:0 0 9px}
+progress{display:block;width:100%;height:7px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#313c58;margin:0 0 14px}
+progress::-webkit-progress-bar{background:#313c58}
+progress::-webkit-progress-value{background:var(--mint)}
+progress::-moz-progress-bar{background:var(--mint)}
+.route ol{list-style:none;padding:0;margin:0;display:grid;gap:4px;max-height:430px;overflow:auto}
+.route-btn{display:flex;gap:10px;align-items:center;width:100%;min-height:42px;text-align:left;padding:5px 8px;border:1px solid transparent;border-radius:9px;color:var(--muted);background:transparent;font-size:.875rem;line-height:1.25}
+.route-btn:hover{background:#212a45}
+.route-btn[aria-current="step"]{background:#262e50;border-color:#3b4a75;color:#f5f4ff}
+.step-icon{flex:0 0 22px;text-align:center;color:var(--violet);font-variant-numeric:tabular-nums}
+.step-icon.done{color:var(--mint)}
+.summary{padding:15px 0 5px}
+.summary h2{margin:0;font-size:1.85rem}
+.summary p{max-width:56ch}
+.quiz-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.quiz-card{display:grid;grid-template-rows:auto 1fr auto;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);text-decoration:none;padding:15px;min-height:123px}
+.quiz-card:hover{border-color:var(--mint);background:#212b43}
+.quiz-card small{color:var(--mint);font-weight:600;font-size:.9rem}
+.quiz-card p{color:var(--muted);margin:0;font-size:.94rem}
+details{max-width:720px;margin-top:23px;color:var(--muted);font-size:.875rem}
+details summary{width:max-content;cursor:pointer}
+details a{display:inline-block;margin-top:7px}
+@media(max-width:850px){.shell{width:calc(100% - 36px)}.layout{grid-template-columns:minmax(0,1fr) 212px;gap:15px}.lesson{padding:18px}.route{padding:13px}}
+@media(max-width:690px){.layout{grid-template-columns:1fr}.page-title{margin-bottom:17px}.top{height:61px}main{padding-top:23px}.route ol{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.surface,.drawing{min-height:227px}}
+@media(max-width:400px){.shell{width:calc(100% - 22px)}.lesson{padding:12px}.brand{gap:8px;font-size:.875rem}.status{max-width:110px}.surface,.drawing{min-height:205px}.hotspot{font-size:.8125rem;padding-inline:6px}.actions .action{padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">ПНС</span><nav class="quiz-nav" aria-label="Навигация"><a class="theory-link" id="back-theory" href="./">Теория</a><a class="theory-link" id="all-quizzes" href="quiz.html">Все тесты</a></nav></div>
+  <span class="status" id="top-status"></span>
+</div></header>
+<main class="shell">
+  <h1 class="page-title" id="page-title">Тесты по ПНС</h1>
+  <section class="quiz-menu" id="quiz-menu" aria-label="Тесты по темам"></section>
+  <div class="layout" id="quiz-layout" hidden>
+    <section class="lesson" aria-label="Текущее задание">
+      <div id="task">
+        <div class="lesson-head"><strong id="topic"></strong><span id="position"></span></div>
+        <h2 class="prompt" id="prompt" tabindex="-1"></h2>
+        <p class="instruction" id="instruction"></p>
+        <div class="surface" id="surface">
+          <div class="drawing" id="drawing"></div>
+          <span class="diagram-note">Упрощённая схема</span>
+        </div>
+        <div id="choices" class="choices" role="group" aria-labelledby="prompt" hidden></div>
+        <div class="response" id="response" role="status" hidden><strong id="response-title"></strong><p id="response-text"></p></div>
+        <div class="actions">
+          <button type="button" class="action" id="hint">Подсказка</button>
+          <button type="button" class="action primary" id="next" disabled>Дальше</button>
+        </div>
+      </div>
+      <section class="summary" id="summary" hidden>
+        <h2 id="summary-title" tabindex="-1">Практикум пройден</h2>
+        <p id="summary-text"></p>
+        <div class="actions">
+          <button type="button" class="action" id="restart">Начать заново</button>
+          <button type="button" class="action primary" id="review">Повторить сложные</button>
+        </div>
+      </section>
+    </section>
+    <nav class="route" aria-label="Задания">
+      <h2>Маршрут</h2>
+      <progress id="progress" aria-label="Пройдено заданий"></progress>
+      <ol id="route-list"></ol>
+    </nav>
+  </div>
+  <details><summary>Источники по анатомии</summary>
+    <a href="https://medicine.uams.edu/neuroscience/education/medical-school-courses/human-structure-module/anatomy-tables/nerve-tables/nerves-of-the-head-and-neck/">University of Arkansas for Medical Sciences — нервы головы и шеи</a><br>
+    <a href="https://www.ncbi.nlm.nih.gov/books/NBK538136/">NCBI Bookshelf — анатомия шейных нервов</a>
+  </details>
+</main>
+<script src="chapters.js"></script>
+<script src="quiz-questions.js"></script>
+<script src="exam-questions.js"></script>
+<script>
+const figures = {
+  roots: `
+    <path class="anatomy" d="M71 48C29 49 33 102 36 138c-4 47-2 86 34 89 38 2 50-40 51-86C120 96 110 45 71 48Z"/>
+    <path class="anatomy-soft" d="M55 84q7 22 13 40v26q-8 12-12 34 15 2 23-30 10 31 23 27-3-22-13-33v-24q9-15 12-39-14 4-22 29-9-23-24-30Z"/>
+    <g data-part="0"><path class="wire alt" d="M117 98h76q65 0 112 40"/><ellipse class="marker" cx="230" cy="103" rx="18" ry="10" transform="rotate(14 230 103)"/></g>
+    <g data-part="1"><path class="wire" d="M118 183h69q66 0 118-45"/></g>
+    <path class="wire" d="M305 138h89"/>
+    <path data-part="2" class="wire alt" d="M394 138q57 0 93-47 12-17 62-17"/>
+    <path data-part="3" class="wire" d="M394 138q59 0 96 43 13 16 68 16"/>
+    <circle class="marker" cx="306" cy="138" r="7"/>`,
+  skin: `
+    <path class="anatomy" d="M105 218Q155 201 201 192q24-14 27-52l2-28q-25-17-24-49 0-27 24-42Q261 0 304 12q46 10 55 43l5 13 19 20q8 10-9 14l1 12q-2 5-9 10 1 20-31 14l-13-1-2 35q9 20 64 29l113 28Q304 257 105 218Z"/>
+    <path class="anatomy-soft" d="M259 79q-15 31-17 62 13 27 58 65l16-2q-37-44-54-72 2-22 10-51Z"/>
+    <path class="anatomy-soft" d="M268 56q-12 2-8 15 3 11 13 11 9-1 9-14 0-13-14-12Z"/>
+    <g data-part="0"><path class="wire alt" d="M245 145q6-42-11-61l-11-21"/><circle class="marker" cx="223" cy="63" r="5"/></g>
+    <g data-part="1"><path class="wire" d="M245 145q30-23 30-62l-3-16"/><circle class="marker" cx="272" cy="67" r="5"/></g>
+    <g data-part="2"><path class="wire alt" d="M245 145q30 13 76 9"/><circle class="marker" cx="321" cy="154" r="5"/></g>
+    <g data-part="3"><path class="wire" d="M245 145q17 51 91 67l37 4m-65-11 14 20m-59-54-31 30"/><circle class="marker" cx="373" cy="216" r="5"/></g>
+    <circle class="marker" cx="245" cy="145" r="8"/>`,
+  ansa: `
+    <path class="anatomy" d="M268 38q28-11 53 6 34 24 20 62l-16 29 4 79 64 25H219l67-26 1-85q-19-32-25-59-4-17 6-31Z"/>
+    <g data-part="0"><path class="wire" d="M149 62h132q55 0 53 53v32q0 35 31 44"/></g>
+    <g data-part="1"><path class="wire alt" d="M151 142h117q-1 49 97 49h91"/></g>
+    <g data-part="2"><path class="wire" d="M245 62h92q36 0 62 35h62"/></g>
+    <circle class="marker" cx="366" cy="191" r="7"/>
+    <text class="ghost" x="148" y="46">C1</text><text class="ghost" x="146" y="127">C2–C3</text><text class="ghost" x="421" y="83">XII</text>`,
+  phrenic: `
+    <path class="anatomy" d="M227 48q-15 41-50 62-35 21-39 56l-8 72h360l-8-72q-4-35-39-56-36-21-50-62l-28 9H253Z"/>
+    <path class="anatomy-soft" d="M276 64q-3 34-39 66l-16 23 21 9q48-44 53-92ZM315 132q50-44 92 1c22 27 20 66 7 89h-74q-28-27-25-90Z"/>
+    <g data-part="0"><path class="wire" d="M216 65h48q14 0 11 22l-20 45"/></g>
+    <g data-part="1"><path class="wire" d="M255 132q-19 36-13 74"/></g>
+    <g data-part="2"><path class="wire" d="M242 206q-33 0-61 23m61-23q31 0 68 22m0 0q83-65 147 3"/></g>
+    <circle class="marker" cx="275" cy="87" r="5"/><circle class="marker" cx="245" cy="174" r="5"/><circle class="marker" cx="242" cy="206" r="6"/>
+    <text class="ghost" x="178" y="58">C3–C5</text>`
+};
+
+const roots = [['Задний корешок',31,22],['Передний корешок',32,78],['Ветви нерва',78,50]];
+const skin = [['Затылок',23,24],['Ухо',57,20],['Передняя часть шеи',72,54],['Надплечье',69,80]];
+const ansa = [['Верхний корешок',31,32],['Нижний корешок',30,67],['Путь с XII',72,39]];
+const phrenic = [['На шее',66,27],['В грудной полости',64,56],['У диафрагмы',67,80]];
+const tasks = [
+  {
+    label:'Двигательный сигнал', topic:'Спинномозговой нерв', figure:'roots', options:roots, correct:1,
+    question:'Через что команда к мышце выходит из спинного мозга?',
+    hint:'Начинается движение от спинного мозга слева. До слияния с другим путём оба пути называются корешками.',
+    answer:'Передний корешок (radix anterior) несёт эфферентные сигналы от спинного мозга. Задний корешок проводит чувствительные сигналы к нему.'
+  },
+  {
+    label:'Откуда берётся сплетение', topic:'Шейное сплетение', figure:'roots', correct:3,
+    options:[roots[0],roots[1],['Задняя ветвь',77,21],['Передняя ветвь',77,77]],
+    question:'Где искать волокна, образующие шейное сплетение?',
+    hint:'Нужная структура находится после разделения смешанного нерва. Вспомни, какая ветвь идёт к передней и боковой поверхностям туловища.',
+    answer:'Шейное сплетение (plexus cervicalis) образуют передние ветви спинномозговых нервов C1–C4. Передняя и задняя ветви смешанные.'
+  },
+  {
+    label:'Кожа около уха', topic:'Кожные ветви', figure:'skin', options:skin, correct:1,
+    question:'Куда идёт большой ушной нерв?',
+    hint:'В его зону входит кожа над околоушной железой.',
+    answer:'Большой ушной нерв (n. auricularis magnus, C2–C3) идёт к коже ушной раковины и околоушной области.'
+  },
+  {
+    label:'Кожа над ключицей', topic:'Кожные ветви', figure:'skin', options:skin, correct:3,
+    question:'Какую зону иннервируют надключичные нервы?',
+    hint:'Выбери область внизу схемы, ближе к плечу.',
+    answer:'Надключичные нервы (nn. supraclaviculares, C3–C4) идут к коже над ключицей, надплечья и верхней части груди.'
+  },
+  {
+    label:'Кожа передней части шеи', topic:'Кожные ветви', figure:'skin', options:skin, correct:2,
+    question:'Куда направляется поперечный нерв шеи?',
+    hint:'Посмотри на ветвь, которая идёт поперёк к передней стороне шеи.',
+    answer:'Поперечный нерв шеи (n. transversus colli, C2–C3) идёт к передней поверхности шеи. Ветвь к боковой части затылка — малый затылочный нерв (n. occipitalis minor).'
+  },
+  {
+    label:'Шейная петля', topic:'Шейное сплетение', figure:'ansa', options:ansa, correct:1,
+    question:'Какой корешок шейной петли обычно образуют C2–C3?',
+    hint:'Волокна C1 поначалу идут вместе с подъязычным нервом (XII). Найди второй путь.',
+    answer:'C2–C3 образуют нижний корешок. Верхний типично несёт волокна C1. Петля иннервирует грудино-подъязычную, грудино-щитовидную и лопаточно-подъязычную мышцы.'
+  },
+  {
+    label:'Путь диафрагмального нерва', topic:'Диафрагмальный нерв', figure:'phrenic', options:phrenic, correct:0,
+    question:'На каком участке нерв идёт по передней лестничной мышце?',
+    hint:'Лестничные мышцы находятся глубоко в боковой области шеи.',
+    answer:'На шее n. phrenicus идёт по передней поверхности передней лестничной мышцы. В грудной полости он проходит впереди корня лёгкого по направлению к диафрагме.'
+  },
+  {
+    label:'Шейное сплетение и C5', topic:'Вопрос с коллоквиума', figure:'phrenic', correct:2,
+    options:[['C5 входит в шейное сплетение'],['C5 образует нижний корешок шейной петли'],['Волокна C5 присоединяются к волокнам C3 и C4 в диафрагмальном нерве']],
+    question:'Почему у диафрагмального нерва есть волокна C5?',
+    hint:'Сравни сегменты шейного сплетения (C1–C4) и самого диафрагмального нерва (C3–C5).',
+    answer:'Передняя ветвь C5 даёт вклад непосредственно в диафрагмальный нерв. Главный вклад обычно от C4. Нерв смешанный: проводит двигательные сигналы к диафрагме и чувствительные сигналы, в том числе от перикарда.'
+  }
+];
+tasks.unshift(...additionalQuestions.slice(0, 2));
+tasks.push(...additionalQuestions.slice(2));
+
+const $ = id => document.getElementById(id);
+const chapterForTopic = {
+  'Общая анатомия':'overview',
+  'Спинномозговые нервы':'spinal',
+  'Спинномозговой нерв':'spinal',
+  'Шейное сплетение':'cervical',
+  'Кожные ветви':'cervical',
+  'Диафрагмальный нерв':'cervical',
+  'Вопрос с коллоквиума':'cervical',
+  'Плечевое сплетение':'brachial',
+  'Грудные нервы':'thoracic',
+  'Поясничное сплетение':'lumbar',
+  'Крестцовое сплетение':'sacral',
+  'Копчиковое сплетение':'sacral',
+  'Черепные нервы I–VI':'cranial-first',
+  'Черепные нервы VII–XII':'cranial-second',
+  'Вегетативная система':'autonomic'
+};
+const bank = [...tasks.map(task => ({...task, chapter:chapterForTopic[task.topic]})), ...examQuestions];
+const chapterTopics = Object.fromEntries(courseChapters.map(([id, title]) => [id, title]));
+const ordered = courseChapters.flatMap(([id]) => bank.filter(task => task.chapter === id));
+tasks.splice(0, tasks.length, ...ordered);
+const topic = new URLSearchParams(location.search).get('topic');
+const selectedTopic = Object.hasOwn(chapterTopics, topic) ? topic : null;
+const isFull = topic === 'all';
+const full = tasks.flatMap((task, index) => isFull || task.chapter === selectedTopic ? [index] : []);
+const key = 'pns-exam-quiz-v2-' + (selectedTopic || 'all');
+const readProgress = () => {
+  try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+};
+const stored = readProgress();
+const entries = value => Array.isArray(value) ? value.filter(index => full.includes(index)) : [];
+let completed = new Set(entries(stored.completed));
+let difficult = new Set(entries(stored.difficult));
+let queue = full;
+let current = full.includes(stored.current) ? stored.current : full[0];
+let solved = false;
+let choiceButtons = [];
+
+const save = () => {
+  try { localStorage.setItem(key, JSON.stringify({current, completed:[...completed], difficult:[...difficult]})); } catch {}
+};
+const button = (label, className) => {
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.textContent = label;
+  node.className = className;
+  return node;
+};
+const renderRoute = () => {
+  $('top-status').textContent = 'Пройдено ' + completed.size + ' из ' + full.length;
+  $('progress').max = full.length;
+  $('progress').value = completed.size;
+  $('route-list').replaceChildren(...full.map((index, position) => {
+    const task = tasks[index];
+    const row = document.createElement('li');
+    const jump = button('', 'route-btn');
+    if (current === index && !$('task').hidden) jump.setAttribute('aria-current', 'step');
+    const icon = document.createElement('span');
+    icon.className = 'step-icon' + (completed.has(index) ? ' done' : '');
+    icon.textContent = completed.has(index) ? '✓' : String(position + 1);
+    icon.setAttribute('aria-hidden','true');
+    jump.append(icon, task.label);
+    jump.addEventListener('click', () => {
+      queue = full;
+      showTask(index, true);
+    });
+    row.append(jump);
+    return row;
+  }));
+};
+const message = (kind, title, text) => {
+  $('response').dataset.kind = kind;
+  $('response-title').textContent = title;
+  $('response-text').textContent = text;
+  $('response').hidden = false;
+};
+const choose = index => {
+  if (solved) return;
+  const task = tasks[current];
+  choiceButtons.forEach(item => item.classList.remove('is-wrong'));
+  if (index !== task.correct) {
+    difficult.add(current);
+    save();
+    choiceButtons[index].classList.add('is-wrong');
+    message('wrong', 'Попробуй ещё раз', task.hint);
+    return;
+  }
+  solved = true;
+  completed.add(current);
+  if (queue !== full) difficult.delete(current);
+  save();
+  choiceButtons[index].classList.add('is-correct');
+  $('drawing').querySelector('[data-part="' + index + '"]')?.classList.add('glow');
+  message('correct', 'Верно', task.answer);
+  $('next').disabled = false;
+  $('hint').hidden = true;
+  renderRoute();
+};
+function showTask(index, focus = false) {
+  current = index;
+  solved = false;
+  const task = tasks[index];
+  const useHotspots = task.options[0].length > 1;
+  $('summary').hidden = true;
+  $('task').hidden = false;
+  $('topic').textContent = task.topic || chapterTopics[task.chapter];
+  $('position').textContent = 'Задание ' + (queue.indexOf(index) + 1) + ' из ' + queue.length;
+  $('prompt').textContent = task.question;
+  $('instruction').textContent = useHotspots ? 'Выбери подпись на схеме.' : 'Выбери объяснение.';
+  $('surface').hidden = !task.figure;
+  $('drawing').innerHTML = task.figure ? '<svg class="diagram" aria-hidden="true" viewBox="0 0 620 276" preserveAspectRatio="none">' + figures[task.figure] + '</svg>' : '';
+  $('choices').replaceChildren();
+  $('choices').hidden = useHotspots;
+  $('response').hidden = true;
+  $('response-title').textContent = '';
+  $('response-text').textContent = '';
+  $('hint').hidden = false;
+  $('next').disabled = true;
+  $('next').textContent = queue.at(-1) === index ? 'Итог' : 'Дальше';
+  choiceButtons = task.options.map(([label, x, y], option) => {
+    const item = button(label, useHotspots ? 'hotspot' : 'choice');
+    if (useHotspots) {
+      item.style.left = x + '%';
+      item.style.top = y + '%';
+    }
+    item.addEventListener('click', () => choose(option));
+    (useHotspots ? $('drawing') : $('choices')).append(item);
+    return item;
+  });
+  renderRoute();
+  save();
+  if (focus) $('prompt').focus();
+}
+const showSummary = () => {
+  $('task').hidden = true;
+  $('summary').hidden = false;
+  $('summary-title').textContent = completed.size === full.length ? 'Тест пройден' : 'Раунд завершён';
+  $('summary-text').textContent = 'Пройдено ' + completed.size + ' из ' + full.length + '. ' + (difficult.size ? 'Можно повторить задания, в которых пригодилась подсказка или ответ получился со второй попытки.' : 'Для устной тренировки открой в теории вопросы к главе и ответь вслух.');
+  $('review').hidden = !difficult.size;
+  renderRoute();
+  $('summary-title').focus();
+};
+$('hint').addEventListener('click', () => {
+  difficult.add(current);
+  save();
+  message('hint', 'Подсказка', tasks[current].hint);
+});
+$('next').addEventListener('click', () => {
+  if (!solved) return;
+  const after = queue[queue.indexOf(current) + 1];
+  if (after === undefined) showSummary();
+  else showTask(after, true);
+});
+$('review').addEventListener('click', () => {
+  queue = full.filter(index => difficult.has(index));
+  if (queue.length) showTask(queue[0], true);
+});
+$('restart').addEventListener('click', () => {
+  completed.clear();
+  difficult.clear();
+  queue = full;
+  showTask(full[0], true);
+});
+
+if (full.length) {
+  $('quiz-menu').hidden = true;
+  $('quiz-layout').hidden = false;
+  $('page-title').textContent = selectedTopic ? chapterTopics[selectedTopic] : 'Общий тест по ПНС';
+  document.title = $('page-title').textContent + ' · Тест по ПНС';
+  if (selectedTopic) $('back-theory').href = './#' + selectedTopic;
+  showTask(current);
+} else {
+  $('all-quizzes').hidden = true;
+  const menuChapters = [...courseChapters, ['all','Общий тест','Все темы в одном варианте']];
+  $('quiz-menu').replaceChildren(...menuChapters.map(([id, title, description]) => {
+    const card = document.createElement('a');
+    card.className = 'quiz-card';
+    card.href = 'quiz.html?topic=' + id;
+    const name = document.createElement('strong');
+    name.textContent = title;
+    const text = document.createElement('p');
+    text.textContent = description;
+    const count = document.createElement('small');
+    count.textContent = (id === 'all' ? tasks.length : tasks.filter(task => task.chapter === id).length) + ' заданий';
+    card.append(name, text, count);
+    return card;
+  }));
+}
+</script>
+</body>
+</html>

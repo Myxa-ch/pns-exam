@@ -1,0 +1,66 @@
+:root{color-scheme:light;--ink:#15283c;--muted:#4a6074;--rule:#d7e1e9;--paper:#fff;--page:#f2f6fa;--deep:#112a3c;--accent:#176a66;--mint:#a8f3d9;--focus:#a34c10}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:17px/1.66 system-ui,"Segoe UI",sans-serif}
+button,a{font:inherit}
+a{color:var(--accent)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.shell{width:min(1160px,calc(100% - 56px));margin-inline:auto}
+.top{background:var(--deep);color:white}
+.top-inner,.top nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top-inner{min-height:68px}
+.top a{color:inherit;text-decoration:none}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+.brand span{border:1px solid #75998f;border-radius:9px;color:var(--mint);padding:4px 8px;font-size:14px}
+.top nav a{border-radius:7px;padding:5px 12px}
+.top nav a[aria-current]{background:#294a57;color:var(--mint)}
+.intro{padding:34px 0 25px}
+.intro p{margin:0;color:var(--muted);max-width:60ch}
+.intro p:first-child{color:var(--accent);font-weight:700}
+h1,h2,h3{line-height:1.16;letter-spacing:-.027em}
+h1{font-size:clamp(2rem,7vw,4.5rem);margin:9px 0 12px;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:minmax(195px,236px) minmax(0,1fr);gap:22px;align-items:start}
+.contents,.chapter,.finish{background:var(--paper);border:1px solid var(--rule);border-radius:16px}
+.contents{position:sticky;top:14px;padding:16px;max-height:calc(100vh - 28px);overflow:auto}
+.contents h2{font-size:1.05rem;margin:0 0 9px}
+.contents ol{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:2px}
+.contents li a{display:block;padding:6px 9px;border-radius:6px;font-size:.94rem;line-height:1.28;text-decoration:none;color:var(--ink)}
+.contents li a:is(:hover,[aria-current]){background:#e0f2ec;color:#09514b}
+.test-link{display:inline-block;text-decoration:none;border-radius:8px;padding:7px 13px;background:var(--accent);color:white;font-weight:650;font-size:.95rem}
+article{min-width:0}
+.chapter,.finish{padding:clamp(18px,4vw,42px);margin-bottom:16px;scroll-margin-top:12px}
+.chapter:target{border-color:#75a9a0}
+.chapter h2,.finish h2{font-size:clamp(1.55rem,4vw,2.15rem);margin:0 0 .55em}
+.chapter h3{font-size:1.22rem;margin:1.35em 0 .45em}
+.chapter p,.finish p{margin:.55em 0 .9em;max-width:73ch}
+.chapter p:last-child{margin-bottom:0}
+dl{margin:.7em 0}
+dt{font-weight:700;margin-top:.75em}
+dd{margin:.18em 0 0;color:#354b60}
+.diagram:empty{display:none}
+.diagram{border-radius:12px;background:var(--deep);color:#ecf6fa;padding:15px;margin:1.2em 0}
+.chapter .diagram-name{font-size:1rem;margin:0 0 4px;font-weight:700;letter-spacing:0;line-height:1.3}
+.diagram-tip{color:#bbd3df;font-size:.875rem;margin:0 0 12px}
+.diagram-flow{display:grid;gap:7px}
+.diagram-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px}
+.diagram-arrow{color:#a2c4d0}
+.diagram-node{min-height:42px;max-width:100%;padding:6px 9px;border:1px solid #678993;border-radius:7px;color:#ebf8fc;background:#204154;line-height:1.25;font-size:.94rem;text-align:left}
+.diagram-node:hover{border-color:#c9e4df}
+.diagram-node[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#143c3a}
+.diagram-readout{margin-top:12px;padding:8px 10px;border-inline-start:3px solid var(--mint);background:#1d394d;min-height:2.55em;font-size:.94rem}
+.anatomy-view{width:min(100%,540px);display:block;max-height:208px;margin:3px auto 10px}
+.anatomy .body{fill:#294657;stroke:#71929e;stroke-width:1.6}
+.anatomy .muscle{fill:#355668;stroke:#82a4b4;stroke-width:1.25}
+.anatomy .nerve{stroke:#a9b9ff;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.anatomy .nerve.active{stroke:var(--mint);stroke-width:6}
+.anatomy .point{fill:var(--mint);stroke:#153546;stroke-width:2}
+.sources{padding:6px 0 30px;color:var(--muted);font-size:.94rem}
+.sources summary{cursor:pointer}
+.exam-notes{margin-top:26px;padding-top:4px;border-top:1px solid var(--rule)}
+.exam-notes details{margin:8px 0;padding:8px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--page)}
+.exam-notes summary{cursor:pointer;color:#175851;font-weight:650}
+.exam-notes details p:last-child{margin:8px 0 2px}
+.exam-notes .test-link{margin-top:9px}
+@media(max-width:730px){.shell{width:calc(100% - 30px)}.layout{grid-template-columns:1fr;gap:15px}.contents{position:static;max-height:none}.contents ol{grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}.intro{padding:25px 0 20px}}
+@media(max-width:365px){body{font-size:16px}.shell{width:calc(100% - 20px)}.chapter{padding:14px}.diagram{padding:11px}.top nav a{padding-inline:7px}}
+@media print{.top,.contents,.test-link,.diagram-tip{display:none}.shell{width:auto}.layout{display:block}.chapter{padding:0;border:0;break-before:page}.diagram{break-inside:avoid}body{background:white}}
